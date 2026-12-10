@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🤑</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        margin: 0;
+        padding: 0;
+        background: #000;
+      }
+      .parent-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+      }
+      .input-wrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      input[type="text"] {
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        background-color: #dbdbdb;
+        border-radius: 10px;
+        margin-right: 10px;
+      }
+      input[type="text"]:focus {
+        border: none;
+        outline: none;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      button:hover {
+        background-color: #45a049;
+        scale: 1.05;
+      }
+      .output-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .output {
+        font-size: 18px;
+        color: #f2f2f2;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="parent-wrapper">
+      <div class="input-wrapper">
+        <input type="text" id="input" placeholder="Enter balance" />
+        <button id="submit">Let's Go</button>
+      </div>
+      <div class="output-wrapper">
+        <div class="output" id="output"></div>
+      </div>
+    </div>
+
+    <script>
+      const input = document.getElementById("input");
+      const submit = document.getElementById("submit");
+      const output = document.getElementById("output");
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          submit.click();
+        }
+      });
+
+      submit.addEventListener("click", () => {
+        const value = input.value.trim();
+        const amount = Number(value);
+
+        const today = new Date();
+        const daysInMonth = new Date(
+          today.getFullYear(),
+          today.getMonth() + 1,
+          0,
+        ).getDate();
+        const daysRemaining = daysInMonth - today.getDate() + 1;
+
+        if (value && Number.isFinite(amount) && amount >= 0) {
+          const outputVal = (amount / daysRemaining).toFixed(2);
+          output.innerHTML = `₹${outputVal} </br> You have ${daysRemaining} days remaining in this month.`;
+        } else {
+          output.textContent = "Please enter a valid number.";
+        }
+      });
+    </script>
+  </body>
+</html>
